@@ -333,3 +333,39 @@ multica daemon restart
 
 DSH 升级后如果 agent 突然派活失败并报 `DSH_EXIT ... spawn EINVAL`，先检查这个路径是否仍然有效。
 DSH 0.2.2 起主程序改名为 `DeepSeek Harness.exe`，并改用 `app.asar` 打包，旧路径会失效。
+
+## 附注：Codex CLI 的自动更新
+
+Codex 每次自动更新都会把可执行文件换到**新的哈希目录**：
+
+```
+%LOCALAPPDATA%\OpenAI\Codex\bin\<随机哈希>\codex.exe
+```
+
+如果把 `MULTICA_CODEX_PATH` 直接指向某个哈希目录，下一次更新后 Codex agent 就会报：
+
+```
+codex executable not found at "...\bin\<旧哈希>\codex.exe": file does not exist
+```
+
+**这不是文件被删，而是路径变了。** 用硬链接固定一个稳定入口（同一个卷内，不复制文件）：
+
+```powershell
+$real   = Get-ChildItem "$env:LOCALAPPDATA\OpenAI\Codex\bin" -Directory |
+          Sort-Object LastWriteTime -Descending | Select-Object -First 1
+$stable = "$env:USERPROFILE\.multica\bin\codex.exe"
+if (Test-Path $stable) { Remove-Item $stable -Force }
+cmd /c "mklink /H `"$stable`" `"$($real.FullName)\codex.exe`""
+
+[Environment]::SetEnvironmentVariable("MULTICA_CODEX_PATH", $stable, "User")
+multica daemon restart
+```
+
+硬链接的好处：即使原哈希目录被更新流程清掉，稳定路径仍然可用（内容会停留在旧版本，但不会"找不到"）。Codex 升级后重新执行一次上面的命令即可指向新版本。
+
+如果还有别处写死了旧路径，可以再补一个目录联接：
+
+```powershell
+cmd /c "mklink /J `"D:\应用软件\Codex CLI\bin`" `"$($real.FullName)`""
+```
+
