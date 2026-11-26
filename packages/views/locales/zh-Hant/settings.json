@@ -1536,6 +1536,10 @@
       "member": {
         "label": "成員",
         "description": "建立並處理任務"
+      },
+      "guest": {
+        "label": "訪客",
+        "description": "只能查看和評論分享給他的專案，不能執行智慧體。"
       }
     },
     "share_links_create_title": "建立分享連結",

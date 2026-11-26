@@ -1536,6 +1536,10 @@
       "member": {
         "label": "メンバー",
         "description": "タスクの作成と作業"
+      },
+      "guest": {
+        "label": "ゲスト",
+        "description": "共有されたプロジェクトの閲覧とコメントのみ。エージェントは実行できません。"
       }
     },
     "share_links_create_title": "共有リンクを作成",
