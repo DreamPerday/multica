@@ -1536,6 +1536,10 @@
       "member": {
         "label": "成员",
         "description": "创建并处理任务"
+      },
+      "guest": {
+        "label": "访客",
+        "description": "只能查看和评论分享给其的项目，无法运行智能体。"
       }
     },
     "share_links_create_title": "创建分享链接",

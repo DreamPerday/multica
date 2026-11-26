@@ -1551,6 +1551,10 @@
       "member": {
         "label": "Member",
         "description": "Create and work on issues"
+      },
+      "guest": {
+        "label": "Guest",
+        "description": "Views and comments on the projects shared with them. Can't run agents."
       }
     },
     "share_links_create_title": "Create share link",
